@@ -178,15 +178,39 @@ let   shuttingDown = false;
 
 const isWin = process.platform === 'win32';
 
+// On Windows, npm/npx/yarn/pnpm ship as .cmd wrappers — resolve them explicitly
+// so we can avoid shell:true (which triggers a deprecation warning).
+const WIN_CMD_SHIMS = new Set(['npm', 'npx', 'yarn', 'pnpm', 'tsc', 'ts-node', 'vite', 'next', 'jest', 'eslint', 'prettier']);
+
+function resolveWinBin(bin) {
+  if (!isWin) return { bin, useShell: false };
+  const base = path.basename(bin, path.extname(bin)).toLowerCase();
+  if (WIN_CMD_SHIMS.has(base)) {
+    // Try to find the .cmd in node_modules/.bin or PATH
+    for (const dir of (process.env.PATH || '').split(';')) {
+      const candidate = path.join(dir, bin + '.cmd');
+      if (fs.existsSync(candidate)) return { bin: candidate, useShell: false };
+    }
+    // Fallback: cmd.exe /c handles .cmd resolution safely
+    return { bin: 'cmd.exe', useShell: false, prefix: ['/c', bin] };
+  }
+  return { bin, useShell: false };
+}
+
 function spawnProc(proc, idx) {
   const parts = shellSplit(proc.cmd);
-  const bin   = parts[0];
-  const argv  = parts.slice(1);
+  let   bin   = parts[0];
+  let   argv  = parts.slice(1);
+
+  if (isWin) {
+    const { bin: resolvedBin, prefix } = resolveWinBin(bin);
+    bin  = resolvedBin;
+    if (prefix) argv = [...prefix, ...argv];
+  }
 
   const child = child_process.spawn(bin, argv, {
     env: procEnv,
     cwd: path.dirname(procfilePath),
-    shell: isWin,   // needed on Windows so PATH resolution and .cmd wrappers work
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 
