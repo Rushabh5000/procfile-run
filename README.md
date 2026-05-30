@@ -1,5 +1,8 @@
 # procfile-run
 
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![Node](https://img.shields.io/badge/node-%3E%3D14-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+
+
 Start all your dev services with one command. Reads a standard `Procfile` and runs every process in parallel with color-coded, labeled output. Zero dependencies.
 
 Works on **Windows, Mac, and Linux** — unlike `foreman` (Ruby), `goreman`/`overmind` (Go binaries), or shell scripts.
@@ -119,3 +122,19 @@ procfile-run --no-env             # Skip .env loading
 ## License
 
 MIT
+
+---
+
+## Keywords
+
+`procfile` · `foreman alternative` · `overmind alternative` · `goreman alternative` · `process manager` · `run multiple processes` · `dev servers` · `concurrently alternative` · `cross-platform` · `zero dependencies`
+
+---
+
+<div align="center">
+
+**Built to solve, shared to help — Rushabh Shah 🛠️✨**
+
+<sub>One of 40+ zero-dependency developer CLI tools — no <code>node_modules</code>, ever.</sub>
+
+</div>

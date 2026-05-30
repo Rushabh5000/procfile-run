@@ -12,11 +12,22 @@
     "cli",
     "developer-tools",
     "dev-server",
-    "heroku"
+    "heroku",
+    "foreman alternative",
+    "overmind alternative",
+    "goreman alternative",
+    "process manager",
+    "run multiple processes",
+    "dev servers",
+    "concurrently alternative",
+    "cross-platform",
+    "zero dependencies"
   ],
   "author": "Rushabh Shah",
   "license": "MIT",
-  "engines": { "node": ">=14" },
+  "engines": {
+    "node": ">=14"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Rushabh5000/procfile-run"
