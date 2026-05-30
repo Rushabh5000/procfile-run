@@ -1,9 +1,9 @@
 {
-  "name": "procfile-run",
+  "name": "@lowdep/procfile-run",
   "version": "1.0.0",
   "description": "Procfile process runner — start all your dev services with one command, zero dependencies",
   "bin": {
-    "procfile-run": "./bin/procfile-run.js"
+    "procfile-run": "bin/procfile-run.js"
   },
   "keywords": [
     "procfile",
@@ -28,8 +28,18 @@
   "engines": {
     "node": ">=14"
   },
+  "files": [
+    "bin/"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rushabh5000/procfile-run"
+    "url": "git+https://github.com/Rushabh5000/procfile-run.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rushabh5000/procfile-run/issues"
+  },
+  "homepage": "https://github.com/Rushabh5000/procfile-run#readme",
+  "publishConfig": {
+    "access": "public"
   }
 }
