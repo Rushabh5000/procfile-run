@@ -1,6 +1,6 @@
 {
   "name": "@lowdep/procfile-run",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Procfile process runner — start all your dev services with one command, zero dependencies",
   "bin": {
     "procfile-run": "bin/procfile-run.js"

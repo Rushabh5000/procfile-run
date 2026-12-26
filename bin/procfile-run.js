@@ -217,6 +217,11 @@ function spawnProc(proc, idx) {
     env: procEnv,
     cwd: path.dirname(procfilePath),
     stdio: ['ignore', 'pipe', 'pipe'],
+    // On non-Windows, make each child its own process-group leader so that
+    // `process.kill(-child.pid, ...)` in shutdown() actually reaches it (and any
+    // further subprocesses it spawns). Without this, child.pid is never a valid
+    // process-group id and the negative-pid kill silently fails, leaking processes.
+    detached: !isWin,
   });
 
   children.set(proc.name, child);
